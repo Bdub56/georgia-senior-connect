@@ -117,8 +117,8 @@ function HomePage() {
                   <ArrowRight className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
                 </a>
                 <a
-                  href="mailto:georgiasenior@gmail.com?subject=Free%20consultation%20request"
-                  aria-label="Email georgiasenior@gmail.com about a free consultation"
+                  href="mailto:bryanwphd@gmail.com?subject=Free%20consultation%20request"
+                  aria-label="Email bryanwphd@gmail.com about a free consultation"
                   className="tap inline-flex shrink-0 items-center justify-center rounded-lg border border-border bg-card px-2.5 py-2 text-primary hover:bg-secondary"
                 >
                   <Mail className="h-4 w-4" aria-hidden="true" />
