@@ -4,6 +4,7 @@ import { z } from "zod";
 import { requireUser } from "@/lib/auth-middleware";
 import { CATEGORIES, COST_TYPES, NEEDS, zipToCounties } from "@/lib/georgia-data";
 import { notifyCuratorsOfReview, notifyOwnerOfVisit } from "@/lib/notify.server";
+import { ipLocation } from "@/lib/geo.server";
 import { sendProspectEmail } from "@/lib/outreach.server";
 
 const MAX_SERVICES = 400;
@@ -383,11 +384,13 @@ export const recordVisit = createServerFn({ method: "POST" })
       { limit: 1 },
     );
     const firstVisitToday = !seen.items?.length;
+    const location = await ipLocation(ip);
 
     await base44.asServiceRole.entities.VisitLog.create({
       visitor_key: visitorKey,
       day_key: dayKey,
       ip,
+      location,
       path: data.path || "/",
       referrer: data.referrer || "",
       user_email: user?.email || "",

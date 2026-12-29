@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { Plus, Pencil, Trash2, Search, ShieldCheck, Loader2, Star, MessageSquare, Check, X, Mail } from "lucide-react";
+import { Plus, Pencil, Trash2, Search, ShieldCheck, Loader2, Star, MessageSquare, Check, X, Mail, MapPin } from "lucide-react";
 import { toast } from "sonner";
 import StarRating from "@/components/StarRating";
 import ServiceForm from "@/components/admin/ServiceForm";
@@ -363,8 +363,8 @@ function AdminPage() {
         <div className="border-b border-border/70 p-4">
           <h2 className="font-display text-lg font-semibold text-foreground">Recent visits</h2>
           <p className="mt-0.5 text-[0.82rem] text-muted-foreground">
-            One row per visitor page load, newest first, with the IP address the device connected from.
-            Curator visits are not logged.
+            One row per visitor page load, newest first, with the IP address the device connected from and
+            the approximate city it resolves to. Curator visits are not logged.
           </p>
         </div>
         <ul className="divide-y divide-border/70">
@@ -373,6 +373,11 @@ function AdminPage() {
               <span className="font-mono text-[0.85rem] font-bold text-foreground">
                 {visit.ip || "Unknown IP"}
               </span>
+              {visit.location ? (
+                <span className="inline-flex items-center gap-1 text-[0.8rem] font-semibold text-[#9a3412]">
+                  <MapPin className="h-3.5 w-3.5" aria-hidden="true" /> {visit.location}
+                </span>
+              ) : null}
               <span className="text-[0.85rem] font-semibold text-primary">{visit.path || "/"}</span>
               <span className="text-[0.8rem] text-muted-foreground">{formatStamp(visit.created_date)}</span>
               {visit.user_email ? (

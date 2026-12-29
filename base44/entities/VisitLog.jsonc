@@ -14,6 +14,10 @@
       "type": "string",
       "description": "IP address the device connected from"
     },
+    "location": {
+      "type": "string",
+      "description": "Approximate city, region and country the IP address resolves to"
+    },
     "path": {
       "type": "string",
       "description": "Page the visitor opened"
