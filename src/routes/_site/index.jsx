@@ -1,9 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Phone, ShieldAlert, Sparkles } from "lucide-react";
+import { ArrowRight, Mail, Phone, ShieldAlert, Sparkles } from "lucide-react";
 import HeroSearch from "@/components/HeroSearch";
 import CategoryTiles from "@/components/CategoryTiles";
 import ServiceCard from "@/components/ServiceCard";
-import PiConsultCta from "@/components/PiConsultCta";
 import { CATEGORIES } from "@/lib/georgia-data";
 import { listServices } from "@/lib/server-fns";
 
@@ -102,6 +101,29 @@ function HomePage() {
                 </span>
                 <ArrowRight className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
               </a>
+              <div className="flex items-center gap-2 px-6 py-4 transition-colors hover:bg-secondary/60">
+                <a
+                  href="tel:7624990812"
+                  className="flex min-w-0 flex-1 items-center justify-between gap-3"
+                >
+                  <span>
+                    <span className="block text-[0.95rem] font-bold text-foreground">
+                      Talk to a licensed private investigator
+                    </span>
+                    <span className="block text-[0.82rem] text-muted-foreground">
+                      Free consultation · (762) 499-0812
+                    </span>
+                  </span>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                </a>
+                <a
+                  href="mailto:georgiasenior@gmail.com?subject=Free%20consultation%20request"
+                  aria-label="Email georgiasenior@gmail.com about a free consultation"
+                  className="tap inline-flex shrink-0 items-center justify-center rounded-lg border border-border bg-card px-2.5 py-2 text-primary hover:bg-secondary"
+                >
+                  <Mail className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -169,8 +191,6 @@ function HomePage() {
           ))}
         </div>
       </section>
-
-      <PiConsultCta />
     </>
   );
 }
