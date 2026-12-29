@@ -10,6 +10,7 @@ import {
   ShieldCheck,
   Clock,
   LogIn,
+  Mail,
 } from "lucide-react";
 import StarRating from "@/components/StarRating";
 import ReviewList from "@/components/ReviewList";
@@ -200,6 +201,15 @@ function ServiceDetailPage() {
                   className="tap flex items-center justify-center gap-2 rounded-xl border border-border bg-card px-4 py-3 text-[0.95rem] font-bold text-foreground hover:bg-secondary"
                 >
                   <Phone className="h-4 w-4" aria-hidden="true" /> {service.phone_alt}
+                </a>
+              ) : null}
+              {service.email ? (
+                <a
+                  href={`mailto:${service.email}`}
+                  className="tap flex items-center justify-center gap-2 rounded-xl border border-border bg-card px-4 py-3 text-[0.95rem] font-bold text-foreground hover:bg-secondary"
+                >
+                  <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span className="truncate">{service.email}</span>
                 </a>
               ) : null}
               {service.website ? (

@@ -173,6 +173,7 @@ const serviceInput = z.object({
   region: z.string().max(160).optional(),
   phone: z.string().max(60).optional(),
   phone_alt: z.string().max(60).optional(),
+  email: z.string().max(200).optional(),
   website: z.string().max(400).optional(),
   address: z.string().max(300).optional(),
   hours: z.string().max(200).optional(),

@@ -24,6 +24,7 @@ const EMPTY = {
   region: "",
   phone: "",
   phone_alt: "",
+  email: "",
   website: "",
   address: "",
   hours: "",
@@ -208,6 +209,20 @@ export default function ServiceForm({ open, onOpenChange, service }) {
                 placeholder="1-866-552-4464"
               />
             </div>
+          </div>
+
+          <div>
+            <label htmlFor="svc-email" className="text-sm font-bold text-foreground">
+              Email
+            </label>
+            <input
+              id="svc-email"
+              type="email"
+              value={values.email}
+              onChange={(event) => set("email", event.target.value)}
+              className={fieldClass}
+              placeholder="info@example.org"
+            />
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">

@@ -53,6 +53,10 @@
       "type": "string",
       "description": "Secondary or toll-free phone number"
     },
+    "email": {
+      "type": "string",
+      "description": "Public contact email address, when the organization publishes one"
+    },
     "website": {
       "type": "string",
       "description": "Official website URL"
