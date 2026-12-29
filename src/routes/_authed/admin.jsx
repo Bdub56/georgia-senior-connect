@@ -363,7 +363,8 @@ function AdminPage() {
         <div className="border-b border-border/70 p-4">
           <h2 className="font-display text-lg font-semibold text-foreground">Recent visits</h2>
           <p className="mt-0.5 text-[0.82rem] text-muted-foreground">
-            One row per page load, newest first, with the IP address the device connected from.
+            One row per visitor page load, newest first, with the IP address the device connected from.
+            Curator visits are not logged.
           </p>
         </div>
         <ul className="divide-y divide-border/70">

@@ -369,16 +369,19 @@ export const recordVisit = createServerFn({ method: "POST" })
     const visitorKey = await sha256(`${ip}|${agent}`);
     const dayKey = easternDayKey(new Date());
 
+    const user = await base44.auth.me().catch((error) => {
+      if (error?.status === 401 || error?.status === 403) return null;
+      throw error;
+    });
+
+    // Curators' own page loads are never logged, so their IP address stays out of the visitor records.
+    if (user?.role === "admin") return { notified: false };
+
     const seen = await base44.asServiceRole.entities.VisitLog.filter(
       { visitor_key: visitorKey, day_key: dayKey },
       { limit: 1 },
     );
     const firstVisitToday = !seen.items?.length;
-
-    const user = await base44.auth.me().catch((error) => {
-      if (error?.status === 401 || error?.status === 403) return null;
-      throw error;
-    });
 
     await base44.asServiceRole.entities.VisitLog.create({
       visitor_key: visitorKey,
@@ -389,7 +392,7 @@ export const recordVisit = createServerFn({ method: "POST" })
       user_email: user?.email || "",
     });
 
-    if (!firstVisitToday || user?.role === "admin") return { notified: false };
+    if (!firstVisitToday) return { notified: false };
 
     await notifyOwnerOfVisit(base44, {
       ip,
