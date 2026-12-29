@@ -1,6 +1,6 @@
 import { useAuth } from "@/lib/AuthContext";
 import { Link } from "@tanstack/react-router";
-import { LogOut, Mail, ShieldCheck, UserRound } from "lucide-react";
+import { LogOut, Mail, Share2, ShieldCheck, UserRound } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -45,6 +45,11 @@ export default function AuthMenu() {
           {user.email}
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
+        <DropdownMenuItem asChild>
+          <Link to="/spread-the-word" className="cursor-pointer font-semibold">
+            <Share2 className="mr-2 h-4 w-4 text-primary" aria-hidden="true" /> Spread the word
+          </Link>
+        </DropdownMenuItem>
         {user.role === "admin" ? (
           <>
             <DropdownMenuItem asChild>

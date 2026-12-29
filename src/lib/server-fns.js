@@ -5,6 +5,7 @@ import { requireUser } from "@/lib/auth-middleware";
 import { CATEGORIES, COST_TYPES, NEEDS, zipToCounties } from "@/lib/georgia-data";
 import { notifyCuratorsOfReview, notifyOwnerOfVisit } from "@/lib/notify.server";
 import { sendProspectEmail } from "@/lib/outreach.server";
+import { APP_URL, fillTemplate, getTemplate, TEMPLATE_IDS } from "@/lib/campaign-templates";
 
 const MAX_SERVICES = 400;
 
@@ -491,5 +492,81 @@ export const listOutreachEmails = createServerFn({ method: "GET" })
     const page = await context
       .getBase44()
       .entities.OutreachEmail.filter({}, { limit: 30, sort: "-created_date" });
+    return page.items || [];
+  });
+
+const campaignInput = z.object({
+  template_id: z.enum(TEMPLATE_IDS),
+  sender_name: z.string().max(80).optional(),
+  recipient_name: z.string().max(80).optional(),
+  note: z.string().max(500).optional(),
+});
+
+const CAMPAIGN_PROMPT = ({ template, senderName, recipientName, note }) => `You write plain, warm email that helps someone share Georgia Senior Link, a free statewide directory of services for older adults in Georgia and the people who care for them.
+
+Start from this message and rewrite it so it sounds like one person writing to another:
+---
+${fillTemplate(template, { senderName, recipientName })}
+---
+The reader is: ${template.audience}
+${note ? `Personal detail to work in naturally: ${note}` : "No personal detail was given."}
+
+Rules: keep it close to the same length. Plain language at a sixth grade reading level, respectful and specific, no hype, no exclamation marks, no em dashes, no bullet lists. Keep the link ${APP_URL} exactly as written. Sign off with ${senderName || "the sender's name"}. Return a subject line under 60 characters, or an empty string when the message is a text message meant for a phone.`;
+
+export const draftCampaignMessage = createServerFn({ method: "POST" })
+  .middleware([requireUser])
+  .validator(campaignInput)
+  .handler(async ({ data, context }) => {
+    const template = getTemplate(data.template_id);
+    const draft = await context.getBase44().asServiceRole.integrations.Core.InvokeLLM({
+      prompt: CAMPAIGN_PROMPT({
+        template,
+        senderName: (data.sender_name || "").trim(),
+        recipientName: (data.recipient_name || "").trim(),
+        note: (data.note || "").trim(),
+      }),
+      response_json_schema: {
+        type: "object",
+        properties: {
+          subject: { type: "string" },
+          body: { type: "string" },
+        },
+        required: ["subject", "body"],
+      },
+    });
+
+    return {
+      subject: String(draft?.subject || "").slice(0, 180),
+      body: String(draft?.body || "").slice(0, 4000),
+    };
+  });
+
+export const logCampaignShare = createServerFn({ method: "POST" })
+  .middleware([requireUser])
+  .validator(
+    z.object({
+      template_id: z.enum(TEMPLATE_IDS),
+      channel: z.enum(["email", "copy"]),
+      recipient_count: z.number().int().min(0).max(20).optional(),
+      subject: z.string().max(180).optional(),
+    }),
+  )
+  .handler(async ({ data, context }) => {
+    const template = getTemplate(data.template_id);
+    return context.getBase44().entities.CampaignShare.create({
+      template_id: template.id,
+      template_name: template.title,
+      subject: (data.subject || "").slice(0, 180),
+      channel: data.channel,
+      recipient_count: data.recipient_count || 0,
+    });
+  });
+
+export const listMyCampaignShares = createServerFn({ method: "GET" })
+  .middleware([requireUser])
+  .handler(async ({ context }) => {
+    const page = await context
+      .getBase44()
+      .entities.CampaignShare.filter({ created_by_id: context.user.id }, { limit: 12, sort: "-created_date" });
     return page.items || [];
   });
